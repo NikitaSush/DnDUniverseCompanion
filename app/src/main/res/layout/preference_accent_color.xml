@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Акцентный цвет"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
+        android:textColor="?attr/colorPrimary" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <!-- База -->
+        <FrameLayout style="@style/AccentColorView" android:id="@+id/color_base">
+            <ImageView
+                android:id="@+id/check_base"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"/>
+        </FrameLayout>
+        <!-- Лес -->
+        <FrameLayout style="@style/AccentColorView" android:id="@+id/color_forest">
+            <ImageView
+                android:id="@+id/check_forest"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"/>
+        </FrameLayout>
+        <!-- Океан -->
+        <FrameLayout style="@style/AccentColorView" android:id="@+id/color_ocean">
+            <ImageView
+                android:id="@+id/check_ocean"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"/>
+        </FrameLayout>
+        <!-- Закат -->
+        <FrameLayout style="@style/AccentColorView" android:id="@+id/color_sunset">
+            <ImageView
+                android:id="@+id/check_sunset"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"/>
+        </FrameLayout>
+        <!-- Роза -->
+        <FrameLayout style="@style/AccentColorView" android:id="@+id/color_rose">
+            <ImageView
+                android:id="@+id/check_rose"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_check"
+                android:visibility="gone"/>
+        </FrameLayout>
+    </LinearLayout>
+
+</LinearLayout>

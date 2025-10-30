@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    tools:context=".ui.bestiary.CreatureDetailFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- ЗАГОЛОВОК -->
+        <TextView
+            android:id="@+id/nameTextView"
+            style="@style/TextAppearance.App.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Совомедведь" />
+
+        <TextView
+            android:id="@+id/sizeAndTypeTextView"
+            style="@style/TextAppearance.App.Subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Большой монстр, без мировоззрения" />
+
+        <View style="@style/Divider" />
+
+        <!-- ОСНОВНЫЕ ПАРАМЕТРЫ -->
+        <TextView
+            android:id="@+id/armorClassTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            tools:text="Класс Доспеха: 13" />
+
+        <TextView
+            android:id="@+id/hitPointsTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            tools:text="Хиты: 59" />
+
+        <TextView
+            android:id="@+id/speedTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            tools:text="Скорость: 40 футов" />
+
+        <View style="@style/Divider" />
+
+        <!-- СТАТБЛОК ХАРАКТЕРИСТИК -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/strTextView"
+                style="@style/TextAppearance.App.StatBlock"
+                tools:text="СИЛ\n20 (+5)" />
+
+            <TextView
+                android:id="@+id/dexTextView"
+                style="@style/TextAppearance.App.StatBlock"
+                tools:text="ЛОВ\n12 (+1)" />
+
+            <TextView
+                android:id="@+id/conTextView"
+                style="@style/TextAppearance.App.StatBlock"
+                tools:text="ТЕЛ\n17 (+3)" />
+
+            <TextView
+                android:id="@+id/intTextView"
+                style="@style/TextAppearance.App.StatBlock"
+                tools:text="ИНТ\n3 (-4)" />
+
+            <TextView
+                android:id="@+id/wisTextView"
+                style="@style/TextAppearance.App.StatBlock"
+                tools:text="МДР\n12 (+1)" />
+
+            <TextView
+                android:id="@+id/chaTextView"
+                style="@style/TextAppearance.App.StatBlock"
+                tools:text="ХАР\n7 (-2)" />
+        </LinearLayout>
+
+        <View style="@style/Divider" />
+
+        <!-- ПРОЧИЕ ПАРАМЕТРЫ -->
+        <TextView
+            android:id="@+id/sensesTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Чувства: пассивное Восприятие 13" />
+
+        <TextView
+            android:id="@+id/languagesTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Языки: —" />
+
+        <TextView
+            android:id="@+id/challengeTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Опасность: 3 (700 опыта)" />
+
+        <!-- СЕКЦИИ ДЛЯ БУДУЩЕГО (пока скрыты в коде) -->
+        <TextView
+            android:id="@+id/skillsTextView"
+            style="@style/TextAppearance.App.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            tools:text="Навыки: Восприятие +3"/>
+
+        <TextView
+            android:id="@+id/specialAbilitiesTextView"
+            style="@style/TextAppearance.App.SectionHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/special_abilities" />
+
+        <TextView
+            android:id="@+id/actionsTextView"
+            style="@style/TextAppearance.App.SectionHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/actions" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Кастомный компонент для выбора акцентного цвета -->
+    <com.aiden3630.dduniversecompanion.ui.settings.AccentColorPreference
+        app:key="accent_color_preference"
+        app:title="Акцентный цвет"
+        app:defaultValue="BASE" />
+
+    <!-- Категория "Оформление" -->
+    <PreferenceCategory app:title="Оформление">
+
+        <Preference
+            app:key="background_preference"
+            app:title="Выбрать фон из галереи"
+            app:summary="Установить собственное фоновое изображение"
+            app:icon="@drawable/ic_image" />
+
+        <Preference
+            app:key="reset_background_preference"
+            app:title="Сбросить фон"
+            app:summary="Удалить фоновое изображение"
+            app:icon="@drawable/ic_delete" />
+
+        <!-- ИСПРАВЛЕНИЕ ЗДЕСЬ -->
+        <SeekBarPreference
+            app:key="background_alpha_preference"
+            app:title="Прозрачность фона"
+            app:summary="Настройте видимость фонового изображения"
+            android:defaultValue="25"
+            app:min="0"
+            android:max="100"
+            app:showSeekBarValue="true"
+            app:updatesContinuously="true" />
+
+    </PreferenceCategory>
+
+    <!-- Кастомный компонент для выбора темы -->
+    <com.aiden3630.dduniversecompanion.ui.settings.ThemePreferenceCategory
+        app:key="theme_category"
+        app:title="Режим темы" />
+
+</PreferenceScreen>

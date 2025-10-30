@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="16dp"
+    android:background="?attr/colorSurface"
+    tools:context=".ui.main.HomeFragment">
+
+    <Button
+        android:id="@+id/toBestiaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Бестиарий"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/toSpellbookButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:text="Книга заклинаний" />
+    <Button
+        android:id="@+id/toCharactersButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Персонажи"
+        android:textSize="18sp"/>
+
+</LinearLayout>

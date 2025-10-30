@@ -1,0 +1,34 @@
+<resources>
+    <!-- Старые строки -->
+    <string name="app_name">D&amp;D Universe Companion</string>
+    <string name="search_hint">Поиск существ...</string>
+    <string name="armor_class">Класс Доспеха</string>
+    <string name="hit_points">Хиты</string>
+    <string name="speed">Скорость</string>
+    <string name="str">СИЛ</string>
+    <string name="dex">ЛОВ</string>
+    <string name="con">ТЕЛ</string>
+    <string name="intl">ИНТ</string>
+    <string name="wis">МДР</string>
+    <string name="cha">ХАР</string>
+    <string name="skills">Навыки</string>
+    <string name="senses">Чувства</string>
+    <string name="languages">Языки</string>
+    <string name="challenge">Опасность</string>
+    <string name="special_abilities">Особые умения</string>
+    <string name="actions">Действия</string>
+
+    <string name="str_full">СИЛА</string>
+    <string name="dex_full">ЛОВКОСТЬ</string>
+    <string name="con_full">ТЕЛОСЛОЖЕНИЕ</string>
+    <string name="int_full">ИНТЕЛЛЕКТ</string>
+    <string name="wis_full">МУДРОСТЬ</string>
+    <string name="cha_full">ХАРИЗМА</string>
+
+    <!-- НОВЫЕ СТРОКИ ДЛЯ ЗАКЛИНАНИЙ -->
+    <string name="casting_time">Время накладывания</string>
+    <string name="range">Дистанция</string>
+    <string name="components">Компоненты</string>
+    <string name="duration">Длительность</string>
+    <string name="at_higher_levels">На более высоких уровнях</string>
+</resources>
