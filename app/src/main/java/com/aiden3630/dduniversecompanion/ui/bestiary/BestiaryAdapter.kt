@@ -30,7 +30,11 @@ class BestiaryAdapter(
     override fun onBindViewHolder(holder: CreatureViewHolder, position: Int) {
         val creature = creatures[position]
         holder.nameTextView.text = creature.name
-        holder.typeTextView.text = "${DndLocalizer.translateSize(creature.size)} ${creature.type}"
+        holder.typeTextView.text = holder.itemView.context.getString(
+            R.string.creature_size_and_type,
+            DndLocalizer.translateSize(creature.size),
+            DndLocalizer.translateCreatureType(creature.type)
+        )
         holder.itemView.setOnClickListener {
             onItemClick(creature)
         }

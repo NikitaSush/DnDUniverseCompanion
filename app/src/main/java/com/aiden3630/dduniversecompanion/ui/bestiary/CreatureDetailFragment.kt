@@ -37,29 +37,56 @@ class CreatureDetailFragment : Fragment() {
             // Затем переводим тип
             val translatedType = DndLocalizer.translateCreatureType(creature.type)
             // И только потом используем обе переменные
-            sizeAndTypeTextView.text = "$translatedSize $translatedType"
-            val acValue = creature.armorClass.firstOrNull()?.value?.toString() ?: "N/A"
-            armorClassTextView.text = getString(R.string.armor_class) + ": " + acValue
-            hitPointsTextView.text = getString(R.string.hit_points) + ": " + creature.hitPoints.toString()
-            speedTextView.text = getString(R.string.speed) + ": " + (creature.speed.walk ?: "N/A")
+            sizeAndTypeTextView.text = getString(
+                R.string.creature_size_and_type,
+                translatedSize,
+                translatedType
+            )
+            val missingValue = getString(R.string.value_not_set)
+            val acValue = creature.armorClass.firstOrNull()?.value?.toString() ?: missingValue
+            armorClassTextView.text = getString(R.string.labeled_value, getString(R.string.armor_class), acValue)
+            hitPointsTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.hit_points),
+                creature.hitPoints.toString()
+            )
+            speedTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.speed),
+                creature.speed.walk ?: missingValue
+            )
 
-            strTextView.text = "${getString(R.string.str)}\n${creature.strength} (${creature.getStrengthModifier()})"
-            dexTextView.text = "${getString(R.string.dex)}\n${creature.dexterity} (${creature.getDexterityModifier()})"
-            conTextView.text = "${getString(R.string.con)}\n${creature.constitution} (${creature.getConstitutionModifier()})"
-            intTextView.text = "${getString(R.string.intl)}\n${creature.intelligence} (${creature.getIntelligenceModifier()})"
-            wisTextView.text = "${getString(R.string.wis)}\n${creature.wisdom} (${creature.getWisdomModifier()})"
-            chaTextView.text = "${getString(R.string.cha)}\n${creature.charisma} (${creature.getCharismaModifier()})"
+            strTextView.text = getString(R.string.ability_detail, getString(R.string.str), creature.strength, creature.getStrengthModifier())
+            dexTextView.text = getString(R.string.ability_detail, getString(R.string.dex), creature.dexterity, creature.getDexterityModifier())
+            conTextView.text = getString(R.string.ability_detail, getString(R.string.con), creature.constitution, creature.getConstitutionModifier())
+            intTextView.text = getString(R.string.ability_detail, getString(R.string.intl), creature.intelligence, creature.getIntelligenceModifier())
+            wisTextView.text = getString(R.string.ability_detail, getString(R.string.wis), creature.wisdom, creature.getWisdomModifier())
+            chaTextView.text = getString(R.string.ability_detail, getString(R.string.cha), creature.charisma, creature.getCharismaModifier())
 
             // Скрываем поля, которые пока не получаем из API в простом виде
             skillsTextView.visibility = View.GONE
             specialAbilitiesTextView.visibility = View.GONE
             actionsTextView.visibility = View.GONE
 
-            sensesTextView.text = "${getString(R.string.senses)}: " + (creature.senses?.darkvision ?: "") + " пасс. Восприятие " + (creature.senses?.passivePerception ?: "")
+            val sensesValue = listOfNotNull(
+                creature.senses?.darkvision?.takeIf(String::isNotBlank),
+                creature.senses?.passivePerception?.let {
+                    getString(R.string.passive_perception_value, it)
+                }
+            ).joinToString(", ").ifBlank { missingValue }
+            sensesTextView.text = getString(R.string.labeled_value, getString(R.string.senses), sensesValue)
             // Используем наш новый умный переводчик для языков
             val translatedLanguages = DndLocalizer.translateLanguages(creature.languages)
-            languagesTextView.text = "${getString(R.string.languages)}: $translatedLanguages"
-            challengeTextView.text = "${getString(R.string.challenge)}: " + creature.challengeRating.toString()
+            languagesTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.languages),
+                translatedLanguages
+            )
+            challengeTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.challenge),
+                creature.challengeRating.toString()
+            )
         }
     }
 

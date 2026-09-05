@@ -9,7 +9,7 @@
         android:id="@android:id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Режим темы"
+        android:text="@string/theme_mode"
         android:textAppearance="?attr/textAppearanceTitleMedium"
         android:textColor="?attr/colorPrimary" />
 
@@ -25,21 +25,24 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Системная" />
+            android:minHeight="48dp"
+            android:text="@string/theme_system" />
 
         <RadioButton
             android:id="@+id/radio_light"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Светлая" />
+            android:minHeight="48dp"
+            android:text="@string/theme_light" />
 
         <RadioButton
             android:id="@+id/radio_dark"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Темная" />
+            android:minHeight="48dp"
+            android:text="@string/theme_dark" />
 
     </RadioGroup>
 

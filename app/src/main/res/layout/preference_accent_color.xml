@@ -9,7 +9,7 @@
         android:id="@android:id/title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Акцентный цвет"
+        android:text="@string/accent_color"
         android:textAppearance="?attr/textAppearanceTitleMedium"
         android:textColor="?attr/colorPrimary" />
 
@@ -26,6 +26,7 @@
                 android:id="@+id/check_base"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_check"
                 android:visibility="gone"/>
         </FrameLayout>
@@ -35,6 +36,7 @@
                 android:id="@+id/check_forest"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_check"
                 android:visibility="gone"/>
         </FrameLayout>
@@ -44,6 +46,7 @@
                 android:id="@+id/check_ocean"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_check"
                 android:visibility="gone"/>
         </FrameLayout>
@@ -53,6 +56,7 @@
                 android:id="@+id/check_sunset"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_check"
                 android:visibility="gone"/>
         </FrameLayout>
@@ -62,6 +66,7 @@
                 android:id="@+id/check_rose"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:importantForAccessibility="no"
                 android:src="@drawable/ic_check"
                 android:visibility="gone"/>
         </FrameLayout>

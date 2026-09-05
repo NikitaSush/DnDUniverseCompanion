@@ -3,6 +3,7 @@ package com.aiden3630.dduniversecompanion.data.model
 import android.os.Parcelable
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.aiden3630.dduniversecompanion.data.rules.GameRules
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -61,8 +62,7 @@ data class Creature(
     fun getWisdomModifier(): String = getModifier(wisdom)
     fun getCharismaModifier(): String = getModifier(charisma)
     private fun getModifier(stat: Int): String {
-        val modifier = (stat - 10) / 2
-        return if (modifier >= 0) "+$modifier" else "$modifier"
+        return GameRules.formatBonus(GameRules.abilityModifier(stat))
     }
 
     @Parcelize

@@ -1,15 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Этот массив содержит текст, который увидит пользователь в списке тем -->
-    <string-array name="theme_entries">
-        <item>Светлая</item>
-        <item>Темная</item>
-        <item>Как в системе</item>
-    </string-array>
-
-    <string-array name="theme_values">
-        <item>LIGHT</item>
-        <item>DARK</item>
-        <item>SYSTEM</item>
+    <string-array name="character_sheet_tabs">
+        <item>@string/character_core</item>
+        <item>@string/skills</item>
+        <item>@string/feats</item>
+        <item>@string/inventory</item>
     </string-array>
 </resources>

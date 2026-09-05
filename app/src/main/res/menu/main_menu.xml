@@ -4,11 +4,11 @@
     <item
         android:id="@+id/action_dice_roller"
         android:icon="@drawable/ic_dice"
-        android:title="Бросок костей"
+        android:title="@string/dice_roller_title"
         app:showAsAction="ifRoom" />
     <item
         android:id="@+id/action_settings"
         android:icon="@drawable/ic_settings"
-        android:title="Настройки"
+        android:title="@string/settings"
         app:showAsAction="ifRoom" />
 </menu>

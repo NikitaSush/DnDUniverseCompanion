@@ -1,52 +1,38 @@
 package com.aiden3630.dduniversecompanion.ui.settings
 
-import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
+import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
-import androidx.preference.SeekBarPreference // <-- ДОБАВЛЕН ИМПОРТ
+import androidx.preference.SeekBarPreference
 import com.aiden3630.dduniversecompanion.R
 import com.aiden3630.dduniversecompanion.ui.main.MainActivity
 
 class SettingsFragment : PreferenceFragmentCompat() {
 
-    // Лаунчер для запроса разрешения на доступ к хранилищу
-    private val requestPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted: Boolean ->
-            if (isGranted) {
-                pickImage() // Если разрешение получено, запускаем галерею
-            } else {
-                Toast.makeText(requireContext(), "Доступ к галерее запрещен", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-    // Лаунчер для получения картинки из галереи
     private val pickImageLauncher =
-        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) {
                 try {
-                    // Получаем постоянное разрешение на доступ к файлу
+                    releasePreviousBackgroundPermission(uri)
                     requireActivity().contentResolver.takePersistableUriPermission(
                         uri,
                         Intent.FLAG_GRANT_READ_URI_PERMISSION
                     )
-                    // Сохраняем URI в SharedPreferences
-                    preferenceManager.sharedPreferences?.edit()
-                        ?.putString("background_uri", uri.toString())
-                        ?.apply()
+                    preferenceManager.sharedPreferences?.edit {
+                        putString(KEY_BACKGROUND_URI, uri.toString())
+                    }
 
-                    // Просим MainActivity немедленно обновить фон
                     (activity as? MainActivity)?.updateBackground()
-                    Toast.makeText(requireContext(), "Фон обновлен", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), R.string.background_updated, Toast.LENGTH_SHORT).show()
 
                 } catch (e: SecurityException) {
-                    Toast.makeText(requireContext(), "Не удалось сохранить выбор фона", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), R.string.background_save_failed, Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -54,69 +40,51 @@ class SettingsFragment : PreferenceFragmentCompat() {
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.root_preferences, rootKey)
 
-        // --- Обработчик для кнопки "Выбрать фон" (существующий код) ---
-        findPreference<Preference>("background_preference")?.setOnPreferenceClickListener {
-            checkPermissionAndPickImage()
+        findPreference<Preference>(KEY_BACKGROUND_PICKER)?.setOnPreferenceClickListener {
+            pickImageLauncher.launch(arrayOf("image/*"))
             true
         }
 
-        // ====================================================== //
-        //                 👇 НОВЫЙ КОД ЗДЕСЬ 👇                 //
-        // ====================================================== //
+        findPreference<Preference>(KEY_BACKGROUND_RESET)?.setOnPreferenceClickListener {
+            releasePreviousBackgroundPermission(null)
+            preferenceManager.sharedPreferences?.edit {
+                remove(KEY_BACKGROUND_URI)
+            }
 
-        // --- Обработчик для кнопки "Сбросить фон" ---
-        findPreference<Preference>("reset_background_preference")?.setOnPreferenceClickListener {
-            // Удаляем сохраненный URI из SharedPreferences
-            preferenceManager.sharedPreferences?.edit()
-                ?.remove("background_uri")
-                ?.apply()
-
-            // Просим MainActivity обновить (убрать) фон
             (activity as? MainActivity)?.updateBackground()
-            Toast.makeText(requireContext(), "Фон сброшен", Toast.LENGTH_SHORT).show()
-            true // Сообщаем, что клик обработан
+            Toast.makeText(requireContext(), R.string.background_reset, Toast.LENGTH_SHORT).show()
+            true
         }
 
-        // --- Обработчик для ползунка "Прозрачность фона" ---
-        findPreference<SeekBarPreference>("background_alpha_preference")?.setOnPreferenceChangeListener { _, newValue ->
-            // newValue приходит как Any?, поэтому его нужно безопасно привести к Int
-            val alphaValue = newValue as? Int ?: 25 // 25 - значение по умолчанию
-
-            // Просим MainActivity обновить прозрачность фона в реальном времени
+        findPreference<SeekBarPreference>(KEY_BACKGROUND_ALPHA)?.setOnPreferenceChangeListener { _, newValue ->
+            val alphaValue = newValue as? Int ?: DEFAULT_BACKGROUND_ALPHA
             (activity as? MainActivity)?.updateBackgroundAlpha(alphaValue)
-
-            true // Возвращаем true, чтобы система сохранила новое значение ползунка
+            true
         }
     }
 
-    /**
-     * Главная функция-диспетчер для выбора изображения.
-     */
-    private fun checkPermissionAndPickImage() {
-        val permission = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            Manifest.permission.READ_MEDIA_IMAGES
-        } else {
-            Manifest.permission.READ_EXTERNAL_STORAGE
-        }
-
-        when {
-            ContextCompat.checkSelfPermission(requireContext(), permission) == PackageManager.PERMISSION_GRANTED -> {
-                pickImage() // Если разрешение уже есть, запускаем галерею
-            }
-            shouldShowRequestPermissionRationale(permission) -> {
-                // TODO: Показать диалог с объяснением, зачем нужно разрешение
-                requestPermissionLauncher.launch(permission)
-            }
-            else -> {
-                requestPermissionLauncher.launch(permission) // Запрашиваем разрешение
+    private fun releasePreviousBackgroundPermission(replacement: Uri?) {
+        val previous = preferenceManager.sharedPreferences
+            ?.getString(KEY_BACKGROUND_URI, null)
+            ?.toUri()
+            ?: return
+        if (previous != replacement) {
+            try {
+                requireActivity().contentResolver.releasePersistableUriPermission(
+                    previous,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+                )
+            } catch (_: SecurityException) {
+                // The provider may already have revoked the grant.
             }
         }
     }
 
-    /**
-     * Вспомогательная функция, которая непосредственно запускает галерею.
-     */
-    private fun pickImage() {
-        pickImageLauncher.launch("image/*")
+    private companion object {
+        const val KEY_BACKGROUND_PICKER = "background_preference"
+        const val KEY_BACKGROUND_RESET = "reset_background_preference"
+        const val KEY_BACKGROUND_URI = "background_uri"
+        const val KEY_BACKGROUND_ALPHA = "background_alpha_preference"
+        const val DEFAULT_BACKGROUND_ALPHA = 25
     }
 }

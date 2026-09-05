@@ -276,7 +276,8 @@ object DndLocalizer {
     /** Переводит поисковый запрос с русского на английский индекс для API. */
     fun translateSearchTerm(query: String): String {
         val normalizedQuery = query.trim().lowercase()
-        return searchDictionary[normalizedQuery] ?: normalizedQuery
+        return searchDictionary[normalizedQuery]
+            ?: normalizedQuery.replace(Regex("\\s+"), "-")
     }
 
     /** Переводит английское название школы магии на русский. */

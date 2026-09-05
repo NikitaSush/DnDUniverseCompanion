@@ -1,7 +1,6 @@
 <resources>
     <!-- Старые строки -->
     <string name="app_name">D&amp;D Universe Companion</string>
-    <string name="search_hint">Поиск существ...</string>
     <string name="armor_class">Класс Доспеха</string>
     <string name="hit_points">Хиты</string>
     <string name="speed">Скорость</string>
@@ -31,4 +30,151 @@
     <string name="components">Компоненты</string>
     <string name="duration">Длительность</string>
     <string name="at_higher_levels">На более высоких уровнях</string>
+
+    <!-- Главный экран -->
+    <string name="home_eyebrow">Полевой справочник</string>
+    <string name="home_title">Атлас приключенца</string>
+    <string name="home_subtitle">Правила, существа и листы героев — всё нужное для партии под рукой.</string>
+    <string name="home_choose_section">Куда отправимся?</string>
+    <string name="bestiary">Бестиарий</string>
+    <string name="spellbook">Книга заклинаний</string>
+    <string name="characters">Персонажи</string>
+    <string name="home_bestiary_summary">Ищите существ и сохраняйте их характеристики для быстрого доступа.</string>
+    <string name="home_spellbook_summary">Находите заклинания SRD по русскому или английскому названию.</string>
+    <string name="home_characters_summary">Создавайте героев, ведите здоровье, навыки, черты и инвентарь.</string>
+    <string name="creature_not_found">Существо «%1$s» не найдено в SRD</string>
+    <string name="spell_not_found">Заклинание «%1$s» не найдено в SRD</string>
+    <string name="network_unavailable">Не удалось подключиться. Проверьте интернет и повторите попытку.</string>
+    <string name="reference_load_failed">Не удалось загрузить данные справочника</string>
+    <string name="creature_size_and_type">%1$s %2$s</string>
+    <string name="spell_level_and_school">%1$d-й уровень, %2$s</string>
+    <string name="labeled_value">%1$s: %2$s</string>
+    <string name="ability_detail">%1$s\n%2$d (%3$s)</string>
+    <string name="passive_perception_value">пасс. Восприятие %1$d</string>
+
+    <!-- Общие действия -->
+    <string name="cancel">Отмена</string>
+    <string name="close">Закрыть</string>
+    <string name="delete">Удалить</string>
+    <string name="search">Найти</string>
+    <string name="bestiary_search_hint">Введите название существа…</string>
+    <string name="bestiary_placeholder">Здесь будет список локальных существ из SRD</string>
+    <string name="spell_search_hint">Введите название заклинания…</string>
+    <string name="spells_placeholder">Здесь будет список локальных заклинаний из SRD</string>
+    <string name="dice_roller_title">Бросок костей</string>
+    <string name="settings">Настройки</string>
+    <string name="dice_roll_result">%1$d = %2$d %3$+d</string>
+    <string name="dice_initial_result">—</string>
+    <string name="dice_modifier_hint">Модификатор (например, +2 или −1)</string>
+    <string name="d4" translatable="false">d4</string>
+    <string name="d6" translatable="false">d6</string>
+    <string name="d8" translatable="false">d8</string>
+    <string name="d10" translatable="false">d10</string>
+    <string name="d12" translatable="false">d12</string>
+    <string name="d20" translatable="false">d20</string>
+    <string name="d100" translatable="false">d100</string>
+
+    <!-- Настройки -->
+    <string name="background_updated">Фон обновлён</string>
+    <string name="background_save_failed">Не удалось сохранить выбранный фон</string>
+    <string name="background_reset">Фон сброшен</string>
+    <string name="accent_color">Акцентный цвет</string>
+    <string name="accent_base_name">Аркана</string>
+    <string name="accent_forest_name">Лес</string>
+    <string name="accent_ocean_name">Океан</string>
+    <string name="accent_sunset_name">Закат</string>
+    <string name="accent_rose_name">Роза</string>
+    <string name="accent_selected">%1$s, выбран</string>
+    <string name="accent_not_selected">%1$s, не выбран</string>
+    <string name="theme_mode">Режим темы</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="appearance">Оформление</string>
+    <string name="choose_background">Выбрать фон</string>
+    <string name="choose_background_summary">Установить собственное фоновое изображение</string>
+    <string name="reset_background">Сбросить фон</string>
+    <string name="reset_background_summary">Удалить фоновое изображение</string>
+    <string name="background_opacity">Видимость фона</string>
+    <string name="background_opacity_summary">Настройте интенсивность фонового изображения</string>
+
+    <!-- Персонаж -->
+    <string name="edit_character">Редактировать персонажа</string>
+    <string name="create_character">Создать персонажа</string>
+    <string name="add_character">Добавить персонажа</string>
+    <string name="delete_item">Удалить предмет</string>
+    <string name="empty_inventory">Инвентарь пуст</string>
+    <string name="inventory_list_item">• %1$s</string>
+    <string name="character_saved">Персонаж «%1$s» сохранён</string>
+    <string name="character_save_failed">Не удалось сохранить персонажа. Попробуйте ещё раз.</string>
+    <string name="character_name_required">Введите имя персонажа</string>
+    <string name="race_and_class_required">Выберите расу и класс</string>
+    <string name="number_range_error">Введите число от %1$d до %2$d</string>
+    <string name="value_not_set">—</string>
+    <string name="character_level">Уровень %1$d</string>
+    <string name="character_subclass">(%1$s)</string>
+    <string name="character_separator">•</string>
+    <string name="hp_value">%1$d / %2$d</string>
+    <string name="speed_feet">%1$d фт.</string>
+    <string name="health_points">Очки здоровья</string>
+    <string name="decrease_health">Уменьшить здоровье</string>
+    <string name="increase_health">Увеличить здоровье</string>
+    <string name="long_rest">Длительный отдых</string>
+    <string name="long_rest_complete">Здоровье и кости здоровья восстановлены</string>
+    <string name="short_rest">Короткий отдых</string>
+    <string name="no_hit_dice">Нет доступных костей здоровья</string>
+    <string name="hp_already_full">Здоровье уже полностью восстановлено</string>
+    <string name="hit_dice_count_hint">Количество костей</string>
+    <string name="short_rest_question">Сколько костей здоровья потратить?\nДоступно: %1$d</string>
+    <string name="rest_action">Отдохнуть</string>
+    <string name="short_rest_started">Кости брошены, здоровье восстановлено</string>
+    <string name="invalid_hit_dice_count">Введите число доступных костей больше нуля</string>
+    <string name="level_up">Повышение уровня</string>
+    <string name="level_up_action">Повысить</string>
+    <string name="level_up_question">Повысить уровень персонажа до %1$d?</string>
+    <string name="level_up_complete">Новый уровень получен</string>
+    <string name="max_level_reached">Достигнут максимальный 20-й уровень</string>
+    <string name="this_character">этого персонажа</string>
+    <string name="delete_character">Удаление персонажа</string>
+    <string name="delete_character_question">Удалить персонажа «%1$s»? Это действие нельзя отменить.</string>
+    <string name="character_deleted">Персонаж «%1$s» удалён</string>
+    <string name="ability_scores">Характеристики</string>
+    <string name="character_core">Основа</string>
+    <string name="saving_throws">Спасброски</string>
+    <string name="proficient">есть владение</string>
+    <string name="not_proficient">нет владения</string>
+    <string name="saving_throw_accessibility">Спасбросок: %1$s, бонус %2$s, %3$s</string>
+    <string name="skill_accessibility">Навык: %1$s, характеристика %2$s, бонус %3$s, %4$s</string>
+    <string name="skill_and_ability">%1$s (%2$s)</string>
+    <string name="edit_character_action">Редактировать персонажа</string>
+    <string name="empty_feats">У этого персонажа нет черт</string>
+    <string name="character_name">Имя персонажа</string>
+    <string name="enter_character_name">Введите имя</string>
+    <string name="race">Раса</string>
+    <string name="choose_race">Выберите расу</string>
+    <string name="character_class">Класс</string>
+    <string name="choose_class">Выберите класс</string>
+    <string name="specialization">Специализация</string>
+    <string name="choose_specialization">Выберите специализацию</string>
+    <string name="skill_proficiencies">Владение навыками</string>
+    <string name="choose_skills">Выберите навыки</string>
+    <string name="feats">Черты</string>
+    <string name="add_feat">Добавить черту</string>
+    <string name="inventory">Инвентарь</string>
+    <string name="new_item">Новый предмет</string>
+    <string name="add_item">Добавить предмет</string>
+    <string name="combat_stats">Боевые характеристики</string>
+    <string name="max_hp">Макс. ОЗ</string>
+    <string name="save">Сохранить</string>
+    <string name="default_ability_score" translatable="false">10</string>
+    <string name="done">Готово</string>
+    <string name="choose_class_first">Сначала выберите класс</string>
+    <string name="no_specializations">Для этого класса нет специализаций</string>
+    <string name="choose_feats">Выберите черты</string>
+    <plurals name="selected_skills_count">
+        <item quantity="one">Выбран %1$d навык</item>
+        <item quantity="few">Выбрано %1$d навыка</item>
+        <item quantity="many">Выбрано %1$d навыков</item>
+        <item quantity="other">Выбрано %1$d навыка</item>
+    </plurals>
 </resources>

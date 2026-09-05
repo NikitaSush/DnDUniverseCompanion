@@ -341,4 +341,17 @@ object GameRules {
         "Обман" to "ХАР",
         "Убеждение" to "ХАР"
     )
+
+    const val MIN_LEVEL = 1
+    const val MAX_LEVEL = 20
+    val ABILITY_SCORE_RANGE = 1..30
+
+    fun abilityModifier(score: Int): Int = Math.floorDiv(score - 10, 2)
+
+    fun formatBonus(bonus: Int): String = if (bonus >= 0) "+$bonus" else bonus.toString()
+
+    fun getProficiencyBonus(level: Int): Int {
+        val rulesLevel = level.coerceIn(MIN_LEVEL, MAX_LEVEL)
+        return (rulesLevel - 1) / 4 + 2
+    }
 }

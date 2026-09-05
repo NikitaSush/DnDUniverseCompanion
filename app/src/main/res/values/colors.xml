@@ -1,27 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Основная палитра D&D Red -->
-    <color name="dnd_red_200">#CF6679</color> <!-- Для темной темы -->
-    <color name="dnd_red_500">#B00020</color> <!-- Основной красный -->
-    <color name="dnd_red_700">#8B0000</color> <!-- Темный красный -->
+    <color name="arcane_gold">#8A681F</color>
 
     <!-- Цвета фона -->
-    <color name="parchment_light">#F5DEB3</color> <!-- Светлый пергамент (дневная тема) -->
-    <color name="parchment_dark">#2C2A24</color> <!-- Темный пергамент (ночная тема) -->
-    <color name="surface_dark">#121212</color> <!-- Стандартный темный фон Material -->
+    <color name="parchment_light">#F3EFE6</color>
+    <color name="surface_light">#FFFBF5</color>
+    <color name="surface_variant_light">#E8E1D5</color>
+    <color name="parchment_dark">#17151D</color>
+    <color name="surface_dark">#221E29</color>
+    <color name="surface_variant_dark">#302A38</color>
 
     <!-- Цвета текста -->
-    <color name="text_primary_light">#D2691E</color> <!-- Коричневый/Сиена для текста на светлом -->
-    <color name="text_primary_dark">#EAE0C8</color> <!-- Светло-бежевый для текста на темном -->
-    <color name="text_secondary_dark">#A9A28F</color> <!-- Серый беж для второстепенного текста -->
+    <color name="text_primary_light">#241F27</color>
+    <color name="text_secondary_light">#5F5662</color>
+    <color name="outline_light">#786E7B</color>
+    <color name="text_primary_dark">#F4EDF5</color>
+    <color name="text_secondary_dark">#D1C5D3</color>
+    <color name="outline_dark">#958A9C</color>
 
     <!-- Универсальные -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <color name="accent_base">#FF6200EE</color> <!-- База (Фиолетовый) -->
-    <color name="accent_forest">#388E3C</color> <!-- Лес (Зеленый) -->
-    <color name="accent_ocean">#1976D2</color> <!-- Океан (Синий) -->
-    <color name="accent_sunset">#F57C00</color> <!-- Закат (Оранжевый) -->
-    <color name="accent_rose">#D81B60</color> <!-- Роза (Розовый) -->
+    <color name="accent_base">#6C3AB2</color>
+    <color name="accent_forest">#28643A</color>
+    <color name="accent_ocean">#0C5F8A</color>
+    <color name="accent_sunset">#914800</color>
+    <color name="accent_rose">#9D1750</color>
 </resources>

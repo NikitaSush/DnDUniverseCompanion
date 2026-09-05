@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
     tools:context=".ui.bestiary.BestiaryFragment">
 
     <EditText
@@ -12,7 +11,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_margin="8dp"
-        android:hint="Введите название существа..."
+        android:hint="@string/bestiary_search_hint"
+        android:importantForAutofill="no"
         android:inputType="text"
         android:maxLines="1"
         app:layout_constraintEnd_toStartOf="@+id/searchButton"
@@ -21,10 +21,11 @@
 
     <Button
         android:id="@+id/searchButton"
+        style="@style/Widget.App.Button"
         android:layout_width="wrap_content"
         android:layout_height="0dp"
         android:layout_marginEnd="8dp"
-        android:text="Найти"
+        android:text="@string/search"
         app:layout_constraintBottom_toBottomOf="@+id/searchEditText"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@+id/searchEditText" />
@@ -33,7 +34,7 @@
         android:id="@+id/placeholderTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Здесь будет список локальных существ из SRD"
+        android:text="@string/bestiary_placeholder"
         app:layout_constraintTop_toBottomOf="@id/searchEditText"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

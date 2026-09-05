@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -12,7 +13,7 @@
         android:id="@+id/creatureNameTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Имя существа"
+        tools:text="Имя существа"
         android:textSize="18sp"
         android:textColor="?attr/colorOnSurface"
         android:textStyle="bold" />
@@ -21,7 +22,7 @@
         android:id="@+id/creatureTypeTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Размер и тип"
+        tools:text="Размер и тип"
         android:textColor="?attr/colorOnSurfaceVariant"
         android:textStyle="italic" />
 

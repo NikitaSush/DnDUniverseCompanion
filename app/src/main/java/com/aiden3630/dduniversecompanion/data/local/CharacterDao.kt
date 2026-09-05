@@ -32,5 +32,5 @@ interface CharacterDao {
 
     @Transaction
     @Query("SELECT * FROM player_characters WHERE id = :characterId")
-    fun getCharacterWithFeats(characterId: Long): Flow<PlayerCharacterWithFeats>
+    fun getCharacterWithFeats(characterId: Long): Flow<PlayerCharacterWithFeats?>
 }

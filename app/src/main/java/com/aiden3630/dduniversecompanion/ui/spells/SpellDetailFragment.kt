@@ -30,18 +30,34 @@ class SpellDetailFragment : Fragment() {
             spellNameTextView.text = spell.name
 
             val translatedSchool = DndLocalizer.translateSchool(spell.school.name)
-            spellLevelAndSchoolTextView.text = "${spell.level}-й уровень, $translatedSchool"
+            spellLevelAndSchoolTextView.text = getString(
+                R.string.spell_level_and_school,
+                spell.level,
+                translatedSchool
+            )
 
             // ИСПОЛЬЗУЕМ СТРОКИ ИЗ РЕСУРСОВ
-            castingTimeTextView.text = "${getString(R.string.casting_time)}: ${spell.castingTime}"
-            rangeTextView.text = "${getString(R.string.range)}: ${spell.range}"
-            durationTextView.text = "${getString(R.string.duration)}: ${spell.duration}"
+            castingTimeTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.casting_time),
+                spell.castingTime
+            )
+            rangeTextView.text = getString(R.string.labeled_value, getString(R.string.range), spell.range)
+            durationTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.duration),
+                spell.duration
+            )
 
             // ПЕРЕВОДИМ КАЖДЫЙ КОМПОНЕНТ И ОБЪЕДИНЯЕМ
             val translatedComponents = spell.components
                 .map { DndLocalizer.translateComponent(it) }
                 .joinToString(", ")
-            componentsTextView.text = "${getString(R.string.components)}: $translatedComponents"
+            componentsTextView.text = getString(
+                R.string.labeled_value,
+                getString(R.string.components),
+                translatedComponents
+            )
 
             descriptionTextView.text = spell.description.joinToString("\n\n")
 
@@ -50,7 +66,11 @@ class SpellDetailFragment : Fragment() {
             } else {
                 atHigherLevelsTextView.visibility = View.VISIBLE
                 val higherLevelsText = spell.atHigherLevels.joinToString("\n\n")
-                atHigherLevelsTextView.text = "${getString(R.string.at_higher_levels)}: $higherLevelsText"
+                atHigherLevelsTextView.text = getString(
+                    R.string.labeled_value,
+                    getString(R.string.at_higher_levels),
+                    higherLevelsText
+                )
             }
         }
     }

@@ -12,8 +12,8 @@ interface CreatureDao {
     @Query("SELECT * FROM creatures_cache ORDER BY name ASC")
     fun getAllCreatures(): Flow<List<Creature>>
 
-    @Query("SELECT * FROM creatures_cache WHERE name = :name")
-    suspend fun getCreatureByName(name: String): Creature?
+    @Query("SELECT * FROM creatures_cache WHERE lower(replace(name, ' ', '-')) = lower(:index) LIMIT 1")
+    suspend fun getCreatureByIndex(index: String): Creature?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCreature(creature: Creature)

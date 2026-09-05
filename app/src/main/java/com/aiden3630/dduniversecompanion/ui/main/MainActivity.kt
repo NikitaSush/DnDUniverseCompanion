@@ -1,12 +1,15 @@
 package com.aiden3630.dduniversecompanion.ui.main
 
-import android.app.AlertDialog
-import android.graphics.drawable.BitmapDrawable
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
+import androidx.core.net.toUri
+import androidx.core.view.doOnLayout
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -16,6 +19,7 @@ import androidx.preference.PreferenceManager
 import com.aiden3630.dduniversecompanion.R
 import com.aiden3630.dduniversecompanion.databinding.ActivityMainBinding
 import com.aiden3630.dduniversecompanion.databinding.DialogDiceRollerBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlin.random.Random
 
 class MainActivity : AppCompatActivity() {
@@ -26,13 +30,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
-        val accentColorKey = sharedPreferences.getString("accent_color_preference", "BASE")
+        val accentColorKey = sharedPreferences.getString(KEY_ACCENT_COLOR, ACCENT_BASE)
         setTheme(getAccentTheme(accentColorKey))
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // --- Настройка ActionBar и Навигации ---
         setSupportActionBar(binding.toolbar)
 
         val navHostFragment = supportFragmentManager
@@ -42,8 +45,7 @@ class MainActivity : AppCompatActivity() {
         appBarConfiguration = AppBarConfiguration(navController.graph)
         setupActionBarWithNavController(navController, appBarConfiguration)
 
-        // --- Загружаем фон при старте Activity ---
-        loadAndSetBackground()
+        binding.backgroundImageView.doOnLayout { loadAndSetBackground() }
     }
     private fun getAccentTheme(key: String?): Int {
         return when (key) {
@@ -51,56 +53,73 @@ class MainActivity : AppCompatActivity() {
             "OCEAN" -> R.style.Theme_DDUniverseCompanion_Ocean
             "SUNSET" -> R.style.Theme_DDUniverseCompanion_Sunset
             "ROSE" -> R.style.Theme_DDUniverseCompanion_Rose
-            else -> R.style.Theme_DDUniverseCompanion_Base // "BASE" и любое другое значение
+            else -> R.style.Theme_DDUniverseCompanion_Base
         }
     }
 
-    /**
-     * Эта функция будет публично доступна, чтобы SettingsFragment мог "попросить"
-     * MainActivity обновить свой фон после выбора нового изображения.
-     */
     fun updateBackground() {
         loadAndSetBackground()
     }
 
-    // 👇 ДОБАВЬТЕ ЭТУ ФУНКЦИЮ 👇
     fun updateBackgroundAlpha(alphaPercent: Int) {
-        // Конвертируем проценты (0-100) в значение alpha (0-255)
-        val alphaValue = (alphaPercent / 100.0 * 255).toInt()
+        val alphaValue = (alphaPercent.coerceIn(0, 100) / 100f * 255).toInt()
         binding.backgroundImageView.imageAlpha = alphaValue
     }
 
-    /**
-     * Загружает URI изображения из SharedPreferences и устанавливает его
-     * в качестве фона для backgroundImageView.
-     */
     private fun loadAndSetBackground() {
         val sharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
-        val backgroundUriString = sharedPreferences.getString("background_uri", null)
+        updateBackgroundAlpha(
+            sharedPreferences.getInt(KEY_BACKGROUND_ALPHA, DEFAULT_BACKGROUND_ALPHA)
+        )
+        val backgroundUriString = sharedPreferences.getString(KEY_BACKGROUND_URI, null)
 
         if (backgroundUriString != null) {
             try {
-                val imageUri = Uri.parse(backgroundUriString)
-                // Получаем поток данных из URI изображения
-                val inputStream = contentResolver.openInputStream(imageUri)
-                // Создаем Drawable из потока
-                val drawable = BitmapDrawable(resources, inputStream)
-                // Устанавливаем фон для нашего специального ImageView
-                binding.backgroundImageView.setImageDrawable(drawable)
-
-            } catch (e: Exception) {
-                // Если что-то пошло не так (файл удален, доступ потерян), сбрасываем фон
+                val imageUri = backgroundUriString.toUri()
+                val targetWidth = binding.backgroundImageView.width
+                    .takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
+                val targetHeight = binding.backgroundImageView.height
+                    .takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+                val bitmap = decodeSampledBitmap(imageUri, targetWidth, targetHeight)
+                    ?: error("Unable to decode background image")
+                binding.backgroundImageView.setImageBitmap(bitmap)
+            } catch (_: Exception) {
                 binding.backgroundImageView.setImageDrawable(null)
-                // И очищаем сохраненную настройку, чтобы не пытаться загрузить ее снова
-                sharedPreferences.edit().remove("background_uri").apply()
+                sharedPreferences.edit { remove(KEY_BACKGROUND_URI) }
             }
         } else {
-            // Если URI не сохранен, просто убираем фон
             binding.backgroundImageView.setImageDrawable(null)
         }
     }
 
-    // --- Обработка навигации и меню ---
+    private fun decodeSampledBitmap(uri: Uri, targetWidth: Int, targetHeight: Int): Bitmap? {
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, options)
+        } ?: return null
+
+        options.inSampleSize = calculateSampleSize(options, targetWidth, targetHeight)
+        options.inJustDecodeBounds = false
+        return contentResolver.openInputStream(uri)?.use {
+            BitmapFactory.decodeStream(it, null, options)
+        }
+    }
+
+    private fun calculateSampleSize(
+        options: BitmapFactory.Options,
+        targetWidth: Int,
+        targetHeight: Int
+    ): Int {
+        var sampleSize = 1
+        var width = options.outWidth
+        var height = options.outHeight
+        while (width / 2 >= targetWidth && height / 2 >= targetHeight) {
+            width /= 2
+            height /= 2
+            sampleSize *= 2
+        }
+        return sampleSize
+    }
 
     override fun onSupportNavigateUp(): Boolean {
         return navController.navigateUp(appBarConfiguration) || super.onSupportNavigateUp()
@@ -118,14 +137,14 @@ class MainActivity : AppCompatActivity() {
                 true
             }
             R.id.action_settings -> {
-                navController.navigate(R.id.settingsFragment)
+                if (navController.currentDestination?.id != R.id.settingsFragment) {
+                    navController.navigate(R.id.settingsFragment)
+                }
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
     }
-
-    // --- Логика Dice Roller'а ---
 
     private fun showDiceRollerDialog() {
         val dialogBinding = DialogDiceRollerBinding.inflate(layoutInflater)
@@ -135,7 +154,12 @@ class MainActivity : AppCompatActivity() {
             val modifier = modifierText.toIntOrNull() ?: 0
             val roll = Random.nextInt(1, sides + 1)
             val total = roll + modifier
-            dialogBinding.resultTextView.text = total.toString()
+            dialogBinding.resultTextView.text = getString(
+                R.string.dice_roll_result,
+                total,
+                roll,
+                modifier
+            )
         }
 
         dialogBinding.d4Button.setOnClickListener { rollDice(4) }
@@ -146,10 +170,18 @@ class MainActivity : AppCompatActivity() {
         dialogBinding.d20Button.setOnClickListener { rollDice(20) }
         dialogBinding.d100Button.setOnClickListener { rollDice(100) }
 
-        AlertDialog.Builder(this)
-            .setTitle("Бросок костей")
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dice_roller_title)
             .setView(dialogBinding.root)
-            .setPositiveButton("Закрыть", null)
+            .setPositiveButton(R.string.close, null)
             .show()
+    }
+
+    private companion object {
+        const val KEY_ACCENT_COLOR = "accent_color_preference"
+        const val ACCENT_BASE = "BASE"
+        const val KEY_BACKGROUND_URI = "background_uri"
+        const val KEY_BACKGROUND_ALPHA = "background_alpha_preference"
+        const val DEFAULT_BACKGROUND_ALPHA = 25
     }
 }

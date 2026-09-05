@@ -13,6 +13,7 @@
         android:id="@+id/proficiencyIndicator"
         android:layout_width="12dp"
         android:layout_height="12dp"
+        android:importantForAccessibility="no"
         android:src="@drawable/ic_proficiency_dot" />
 
     <!-- Итоговый бонус -->

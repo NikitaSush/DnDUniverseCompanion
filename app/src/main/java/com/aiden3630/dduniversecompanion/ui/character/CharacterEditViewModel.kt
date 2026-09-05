@@ -14,12 +14,13 @@ class CharacterEditViewModel(
     private val characterId: Long?
 ) : ViewModel() {
 
-    // ... (свойства ViewModel без изменений) ...
     val allFeats: LiveData<List<FeatEntity>> = featRepository.allFeats.asLiveData()
     private val _selectedFeats = MutableLiveData<List<FeatEntity>>(emptyList())
     val selectedFeats: LiveData<List<FeatEntity>> get() = _selectedFeats
     private val _characterData = MutableLiveData<PlayerCharacter?>()
     val characterData: LiveData<PlayerCharacter?> get() = _characterData
+    private val _saveState = MutableLiveData<SaveState>(SaveState.Idle)
+    val saveState: LiveData<SaveState> get() = _saveState
     private var initialFeats: List<FeatEntity> = emptyList()
 
 
@@ -37,9 +38,9 @@ class CharacterEditViewModel(
     private fun loadCharacterForEdit(id: Long) {
         viewModelScope.launch {
             val characterWithFeats = characterRepository.getCharacterWithFeats(id).first()
-            _characterData.value = characterWithFeats.character
-            _selectedFeats.value = characterWithFeats.feats
-            initialFeats = characterWithFeats.feats
+            _characterData.value = characterWithFeats?.character
+            _selectedFeats.value = characterWithFeats?.feats.orEmpty()
+            initialFeats = characterWithFeats?.feats.orEmpty()
         }
     }
 
@@ -57,18 +58,29 @@ class CharacterEditViewModel(
         _selectedFeats.value = currentList
     }
 
-    // --- Метод сохранения ---
     fun saveCharacter(character: PlayerCharacter) {
+        if (_saveState.value == SaveState.Saving) return
+
         viewModelScope.launch {
-            if (character.id == 0L) {
-                // Теперь characterRepository.insert(character) вернет Long, и ошибка исчезнет
-                val newId = characterRepository.insert(character)
-                updateCharacterFeats(newId)
-            } else {
-                characterRepository.update(character)
-                updateCharacterFeats(character.id)
+            _saveState.value = SaveState.Saving
+            try {
+                val savedCharacterId = if (character.id == 0L) {
+                    characterRepository.insert(character)
+                } else {
+                    characterRepository.update(character)
+                    character.id
+                }
+                updateCharacterFeats(savedCharacterId)
+                initialFeats = selectedFeats.value.orEmpty()
+                _saveState.value = SaveState.Success(character.name)
+            } catch (_: Exception) {
+                _saveState.value = SaveState.Error
             }
         }
+    }
+
+    fun onSaveResultHandled() {
+        _saveState.value = SaveState.Idle
     }
 
     private suspend fun updateCharacterFeats(charId: Long) {
@@ -84,7 +96,13 @@ class CharacterEditViewModel(
     }
 }
 
-// Фабрика без изменений
+sealed interface SaveState {
+    data object Idle : SaveState
+    data object Saving : SaveState
+    data class Success(val characterName: String) : SaveState
+    data object Error : SaveState
+}
+
 class CharacterEditViewModelFactory(
     private val characterRepository: CharacterRepository,
     private val featRepository: FeatRepository,

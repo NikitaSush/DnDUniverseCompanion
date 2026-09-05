@@ -12,8 +12,8 @@ interface SpellDao {
     @Query("SELECT * FROM spells_cache ORDER BY name ASC")
     fun getAllSpells(): Flow<List<Spell>>
 
-    @Query("SELECT * FROM spells_cache WHERE name = :name")
-    suspend fun getSpellByName(name: String): Spell?
+    @Query("SELECT * FROM spells_cache WHERE lower(replace(name, ' ', '-')) = lower(:index) LIMIT 1")
+    suspend fun getSpellByIndex(index: String): Spell?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertSpell(spell: Spell)

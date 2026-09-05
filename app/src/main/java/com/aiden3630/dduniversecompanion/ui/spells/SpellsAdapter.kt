@@ -32,7 +32,11 @@ class SpellsAdapter(
         holder.nameTextView.text = spell.name
 
         val translatedSchool = DndLocalizer.translateSchool(spell.school.name)
-        holder.levelAndSchoolTextView.text = "${spell.level}-й уровень, $translatedSchool"
+        holder.levelAndSchoolTextView.text = holder.itemView.context.getString(
+            R.string.spell_level_and_school,
+            spell.level,
+            translatedSchool
+        )
 
         holder.itemView.setOnClickListener {
             onItemClick(spell)

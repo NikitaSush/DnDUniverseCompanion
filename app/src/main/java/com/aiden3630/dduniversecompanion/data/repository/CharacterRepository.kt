@@ -6,70 +6,72 @@ import com.aiden3630.dduniversecompanion.data.local.SpellDao
 import com.aiden3630.dduniversecompanion.data.model.Creature
 import com.aiden3630.dduniversecompanion.data.model.Spell
 import com.aiden3630.dduniversecompanion.data.model.character.PlayerCharacter
-import com.aiden3630.dduniversecompanion.data.network.RetrofitInstance
 import com.aiden3630.dduniversecompanion.data.model.character.PlayerCharacterFeatCrossRef
 import com.aiden3630.dduniversecompanion.data.model.character.PlayerCharacterWithFeats
+import com.aiden3630.dduniversecompanion.data.network.RetrofitInstance
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.Flow
 
 class CharacterRepository(
     private val characterDao: CharacterDao,
     private val creatureDao: CreatureDao,
-    private val spellDao: SpellDao // Добавляем DAO для заклинаний
+    private val spellDao: SpellDao
 ) {
 
-    // --- Секция Персонажей ---
     val allCharacters: Flow<List<PlayerCharacter>> = characterDao.getAllCharacters()
-    suspend fun insert(character: PlayerCharacter): Long {
-        return characterDao.insertCharacter(character)
-    }
-    suspend fun update(character: PlayerCharacter) { characterDao.updateCharacter(character) }
-    fun getCharacterById(id: Long): Flow<PlayerCharacter> = characterDao.getCharacterById(id)
-    // --- Секция Существ ---
     val allCachedCreatures: Flow<List<Creature>> = creatureDao.getAllCreatures()
-    suspend fun findCreature(creatureIndex: String): Creature? {
-        var creature = creatureDao.getCreatureByName(creatureIndex)
-        if (creature == null) {
-            try {
-                val creatureFromApi = RetrofitInstance.api.getCreature(creatureIndex)
-                creatureDao.insertCreature(creatureFromApi)
-                creature = creatureFromApi
-            } catch (e: Exception) { return null }
-        }
-        return creature
-    }
     val allCachedSpells: Flow<List<Spell>> = spellDao.getAllSpells()
 
-    suspend fun findSpell(spellIndex: String): Spell? {
-        var spell = spellDao.getSpellByName(spellIndex)
-        if (spell == null) {
-            try {
-                val spellFromApi = RetrofitInstance.api.getSpell(spellIndex)
-                spellDao.insertSpell(spellFromApi)
-                spell = spellFromApi
-            } catch (e: Exception) { return null }
+    suspend fun insert(character: PlayerCharacter): Long = characterDao.insertCharacter(character)
+
+    suspend fun update(character: PlayerCharacter) = characterDao.updateCharacter(character)
+
+    suspend fun delete(character: PlayerCharacter) = characterDao.delete(character)
+
+    fun getCharacterById(id: Long): Flow<PlayerCharacter> = characterDao.getCharacterById(id)
+
+    fun getCharacterWithFeats(characterId: Long): Flow<PlayerCharacterWithFeats?> =
+        characterDao.getCharacterWithFeats(characterId)
+
+    suspend fun findCreature(creatureIndex: String): Result<Creature> {
+        return try {
+            val cached = creatureDao.getCreatureByIndex(creatureIndex)
+            if (cached != null) {
+                Result.success(cached)
+            } else {
+                val downloaded = RetrofitInstance.api.getCreature(creatureIndex)
+                creatureDao.insertCreature(downloaded)
+                Result.success(downloaded)
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            Result.failure(error)
         }
-        return spell
-    }
-    fun getCharacterWithFeats(characterId: Long): Flow<PlayerCharacterWithFeats> {
-        return characterDao.getCharacterWithFeats(characterId)
     }
 
-    /**
-     * Добавляет черту персонажу.
-     */
+    suspend fun findSpell(spellIndex: String): Result<Spell> {
+        return try {
+            val cached = spellDao.getSpellByIndex(spellIndex)
+            if (cached != null) {
+                Result.success(cached)
+            } else {
+                val downloaded = RetrofitInstance.api.getSpell(spellIndex)
+                spellDao.insertSpell(downloaded)
+                Result.success(downloaded)
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            Result.failure(error)
+        }
+    }
+
     suspend fun addFeatToCharacter(characterId: Long, featIndex: String) {
-        val join = PlayerCharacterFeatCrossRef(characterId = characterId, featIndex = featIndex)
-        characterDao.addFeatToCharacter(join)
+        characterDao.addFeatToCharacter(PlayerCharacterFeatCrossRef(characterId, featIndex))
     }
 
-    /**
-     * Удаляет черту у персонажа.
-     */
     suspend fun removeFeatFromCharacter(characterId: Long, featIndex: String) {
-        val join = PlayerCharacterFeatCrossRef(characterId = characterId, featIndex = featIndex)
-        characterDao.removeFeatFromCharacter(join)
-    }
-    suspend fun delete(character: PlayerCharacter) {
-        characterDao.delete(character)
+        characterDao.removeFeatFromCharacter(PlayerCharacterFeatCrossRef(characterId, featIndex))
     }
 }

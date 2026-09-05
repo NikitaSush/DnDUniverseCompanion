@@ -23,7 +23,7 @@ class CharacterListAdapter(
         // Привязываем данные к элементу и устанавливаем слушатель клика
         fun bind(character: PlayerCharacter, onItemClick: (PlayerCharacter) -> Unit) {
             nameTextView.text = character.name
-            levelTextView.text = "Уровень ${character.level}"
+            levelTextView.text = itemView.context.getString(R.string.character_level, character.level)
             itemView.setOnClickListener {
                 onItemClick(character)
             }

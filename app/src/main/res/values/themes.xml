@@ -1,28 +1,25 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 1. Базовая тема приложения (СВЕТЛАЯ) -->
     <style name="Theme.DDUniverseCompanion" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Основные цвета -->
-        <item name="colorPrimary">@color/dnd_red_500</item>
-        <item name="colorPrimaryVariant">@color/dnd_red_700</item>
+        <item name="colorPrimary">@color/accent_base</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/dnd_red_500</item>
+        <item name="colorSecondary">@color/arcane_gold</item>
         <item name="colorOnSecondary">@color/white</item>
-
-        <!-- Цвета фона и поверхностей -->
         <item name="android:colorBackground">@color/parchment_light</item>
-        <item name="colorSurface">@color/parchment_light</item>
+        <item name="colorSurface">@color/surface_light</item>
+        <item name="colorSurfaceVariant">@color/surface_variant_light</item>
         <item name="colorOnBackground">@color/text_primary_light</item>
         <item name="colorOnSurface">@color/text_primary_light</item>
-        <item name="colorOnSurfaceVariant">@color/text_secondary_dark</item> <!-- Для подсказок/второстепенного текста -->
-
-        <!-- Статус-бар -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary_light</item>
+        <item name="colorOutline">@color/outline_light</item>
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:navigationBarColor">?android:attr/colorBackground</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <!-- 2. Стили текста (унаследованы от Material 3) -->
     <style name="TextAppearance.App.Title" parent="TextAppearance.Material3.HeadlineMedium">
         <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:fontFamily">serif</item>
         <item name="android:textStyle">bold</item>
     </style>
 
@@ -38,10 +35,9 @@
 
     <style name="TextAppearance.App.SectionHeader" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:textColor">?attr/colorPrimary</item>
-        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
-    <!-- 3. Стили виджетов -->
     <style name="Widget.App.Button" parent="Widget.Material3.Button">
         <item name="backgroundTint">?attr/colorPrimary</item>
         <item name="android:textColor">?attr/colorOnPrimary</item>
@@ -65,15 +61,6 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="StatEditTextStyle">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:gravity">center</item>
-        <item name="android:inputType">number</item>
-        <item name="android:maxLength">2</item>
-    </style>
-
     <style name="Widget.App.Button.Dice" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">wrap_content</item>
@@ -81,11 +68,13 @@
         <item name="android:layout_margin">4dp</item>
     </style>
     <style name="AccentColorView">
-        <item name="android:layout_width">40dp</item>
-        <item name="android:layout_height">40dp</item>
-        <item name="android:layout_margin">8dp</item>
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_margin">6dp</item>
         <item name="android:background">@drawable/bg_accent_color_circle</item>
-        <item name="android:padding">8dp</item> <!-- Отступ для галочки внутри -->
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:padding">10dp</item>
     </style>
     <style name="Theme.DDUniverseCompanion.Base" parent="Theme.DDUniverseCompanion">
         <item name="colorPrimary">@color/accent_base</item>
@@ -111,6 +100,19 @@
         <item name="android:paddingRight">12dp</item>
         <item name="android:minWidth">48dp</item>
         <item name="android:minHeight">48dp</item>
+    </style>
+
+    <style name="Widget.App.HomeAction" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">16dp</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="strokeWidth">1dp</item>
     </style>
 
 </resources>
